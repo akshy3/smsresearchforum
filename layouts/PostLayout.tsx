@@ -99,7 +99,7 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
           {eventDate && (
             <section
               aria-label="Event details"
-              className="border-gold-200 border-t-gold-400 from-gold-50 mt-6 rounded-2xl border border-t-4 bg-gradient-to-b to-white p-5 shadow-sm sm:p-6 dark:border-gray-700 dark:border-t-gold-500 dark:from-gray-900 dark:to-gray-900"
+              className="border-gold-200 border-t-gold-400 from-gold-50 dark:border-t-gold-500 mt-6 rounded-2xl border border-t-4 bg-gradient-to-b to-white p-5 shadow-sm sm:p-6 dark:border-gray-700 dark:from-gray-900 dark:to-gray-900"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-navy-900 text-lg font-semibold dark:text-white">
@@ -109,7 +109,9 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
               </div>
               <dl className="mt-4 grid grid-cols-1 gap-4 text-sm sm:grid-cols-3">
                 <div>
-                  <dt className="text-gold-700 dark:text-gold-300 text-xs font-semibold tracking-wide uppercase">When</dt>
+                  <dt className="text-gold-700 dark:text-gold-300 text-xs font-semibold tracking-wide uppercase">
+                    When
+                  </dt>
                   <dd className="mt-1 text-slate-900 dark:text-gray-100">
                     {formatEventDate(eventDate, eventEndDate)}
                     {eventTime && <span className="block">{eventTime}</span>}
@@ -117,7 +119,9 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
                 </div>
                 {eventMode && (
                   <div>
-                    <dt className="text-gold-700 dark:text-gold-300 text-xs font-semibold tracking-wide uppercase">Where</dt>
+                    <dt className="text-gold-700 dark:text-gold-300 text-xs font-semibold tracking-wide uppercase">
+                      Where
+                    </dt>
                     <dd className="mt-1 text-slate-900 dark:text-gray-100">{eventMode}</dd>
                     {eventLink && (
                       <dd className="mt-2">
@@ -161,7 +165,7 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
           <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-gray-700 dark:bg-gray-900">
             {/* Posters are capped in height so the text after them isn't a full screen away */}
             {/* Brand accents: gold bar on section headings, navy bold text, gold rules and list markers */}
-            <div className="prose dark:prose-invert prose-h2:border-l-4 prose-h2:border-gold-400 prose-h2:pl-3 prose-h2:text-navy-900 dark:prose-h2:text-white prose-strong:text-navy-900 dark:prose-strong:text-gold-200 prose-hr:border-gold-200 dark:prose-hr:border-gray-700 prose-li:marker:text-gold-500 post-body [&_img]:rounded-xl [&_img]:shadow-md max-w-none text-black dark:text-white [&_img]:mx-auto [&_img]:max-h-[70vh] [&_img]:w-auto">
+            <div className="prose dark:prose-invert prose-h2:border-l-4 prose-h2:border-gold-400 prose-h2:pl-3 prose-h2:text-navy-900 dark:prose-h2:text-white prose-strong:text-navy-900 dark:prose-strong:text-gold-200 prose-hr:border-gold-200 dark:prose-hr:border-gray-700 prose-li:marker:text-gold-500 post-body max-w-none text-black dark:text-white [&_img]:mx-auto [&_img]:max-h-[70vh] [&_img]:w-auto [&_img]:rounded-xl [&_img]:shadow-md">
               {children}
             </div>
           </div>
@@ -174,7 +178,7 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
 
           <footer className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {prev && prev.path ? (
-              <div className="hover:border-gold-300 rounded-xl border border-slate-200 bg-white p-4 transition hover:shadow-md shadow-sm dark:border-gray-700 dark:bg-gray-900">
+              <div className="hover:border-gold-300 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:shadow-md dark:border-gray-700 dark:bg-gray-900">
                 <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-gray-400">
                   Previous Update
                 </p>
@@ -191,7 +195,7 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
             )}
 
             {next && next.path && (
-              <div className="hover:border-gold-300 rounded-xl border border-slate-200 bg-white p-4 transition hover:shadow-md text-left shadow-sm sm:text-right dark:border-gray-700 dark:bg-gray-900">
+              <div className="hover:border-gold-300 rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:shadow-md sm:text-right dark:border-gray-700 dark:bg-gray-900">
                 <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-gray-400">
                   Next Update
                 </p>
