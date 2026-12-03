@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, useMemo } from 'react'
+import PageHero from '@/components/PageHero'
 
 type Synopsis = {
   id: number
@@ -83,18 +84,13 @@ export default function SynopsisLibrary() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
-      {/* Header */}
-      <div className="border-b border-slate-200 bg-white shadow-sm">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <h1 className="mb-2 text-3xl font-semibold text-slate-900 sm:text-4xl">
-            PhD Synopsis Library
-          </h1>
-          <p className="text-slate-600">Explore research synopses from our doctoral students</p>
-        </div>
-      </div>
-
       {/* Main Content */}
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <PageHero
+          className="mb-8"
+          title="PhD Synopsis Library"
+          description="Explore research synopses from our doctoral students."
+        />
         {/* Search Bar */}
         <div className="mb-8">
           <div className="relative">
@@ -103,7 +99,7 @@ export default function SynopsisLibrary() {
               placeholder="Search by title, student name, stream, or research area..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm placeholder-slate-400 transition outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+              className="focus:border-gold-400 focus:ring-gold-300/40 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm placeholder-slate-400 transition outline-none focus:ring-2"
             />
             <svg
               className="absolute top-1/2 right-3 h-5 w-5 -translate-y-1/2 text-slate-400"
@@ -131,7 +127,7 @@ export default function SynopsisLibrary() {
                 <select
                   value={selectedStream}
                   onChange={(e) => setSelectedStream(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm transition outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+                  className="focus:border-gold-400 focus:ring-gold-300/40 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm transition outline-none focus:ring-2"
                 >
                   <option value="">All Streams</option>
                   {uniqueStreams.map((stream) => (
@@ -150,7 +146,7 @@ export default function SynopsisLibrary() {
                 <select
                   value={selectedYear}
                   onChange={(e) => setSelectedYear(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm transition outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+                  className="focus:border-gold-400 focus:ring-gold-300/40 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm transition outline-none focus:ring-2"
                 >
                   <option value="">All Years</option>
                   {uniqueYears.map((year) => (
@@ -169,7 +165,7 @@ export default function SynopsisLibrary() {
                 <select
                   value={selectedAdvisor}
                   onChange={(e) => setSelectedAdvisor(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm transition outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+                  className="focus:border-gold-400 focus:ring-gold-300/40 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm transition outline-none focus:ring-2"
                 >
                   <option value="">All Guides</option>
                   {uniqueAdvisor.map((advisor) => (
@@ -189,7 +185,7 @@ export default function SynopsisLibrary() {
                   onClick={() => setViewMode('grid')}
                   className={`flex-1 rounded-lg px-3 py-2 text-sm font-medium transition ${
                     viewMode === 'grid'
-                      ? 'bg-sky-600 text-white'
+                      ? 'bg-navy-900 text-white'
                       : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >
@@ -199,7 +195,7 @@ export default function SynopsisLibrary() {
                   onClick={() => setViewMode('list')}
                   className={`flex-1 rounded-lg px-3 py-2 text-sm font-medium transition ${
                     viewMode === 'list'
-                      ? 'bg-sky-600 text-white'
+                      ? 'bg-navy-900 text-white'
                       : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >
@@ -238,7 +234,7 @@ export default function SynopsisLibrary() {
         {isLoading && (
           <div className="flex items-center justify-center py-12">
             <div className="text-center">
-              <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-slate-300 border-t-sky-600"></div>
+              <div className="border-t-gold-500 mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-slate-300"></div>
               <p className="text-slate-600">Loading synopses...</p>
             </div>
           </div>
@@ -264,7 +260,7 @@ export default function SynopsisLibrary() {
             <p className="mb-4 text-slate-600">Try adjusting your search or filter criteria</p>
             <button
               onClick={clearFilters}
-              className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-sky-700"
+              className="bg-navy-900 hover:bg-navy-800 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition"
             >
               Clear All Filters
             </button>
@@ -277,11 +273,11 @@ export default function SynopsisLibrary() {
             {filteredSynopses.map((synopsis) => (
               <div
                 key={synopsis.id}
-                className="group overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition duration-300 hover:border-sky-300 hover:shadow-md"
+                className="group hover:border-gold-300 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition duration-300 hover:shadow-md"
               >
                 <div className="p-6">
                   <div className="mb-3 flex items-start justify-between gap-2">
-                    <h3 className="line-clamp-2 text-lg font-semibold text-slate-900 transition group-hover:text-sky-600">
+                    <h3 className="group-hover:text-gold-700 line-clamp-2 text-lg font-semibold text-slate-900 transition">
                       {synopsis.title}
                     </h3>
                     {/* <span
@@ -304,7 +300,7 @@ export default function SynopsisLibrary() {
                       <span className="font-medium">Student:</span> {synopsis.studentName}
                     </p>
                     <div className="flex flex-wrap gap-2">
-                      <span className="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-medium text-sky-700">
+                      <span className="border-navy-100 bg-navy-50 text-navy-800 inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium">
                         {synopsis.stream}
                       </span>
                       <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
@@ -329,7 +325,7 @@ export default function SynopsisLibrary() {
                     href={synopsis.filePath}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-sky-700"
+                    className="bg-navy-900 hover:bg-navy-800 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition"
                   >
                     <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path
@@ -353,7 +349,7 @@ export default function SynopsisLibrary() {
             {filteredSynopses.map((synopsis) => (
               <div
                 key={synopsis.id}
-                className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition duration-300 hover:border-sky-300 hover:shadow-md"
+                className="hover:border-gold-300 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition duration-300 hover:shadow-md"
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0 flex-1">
@@ -367,7 +363,7 @@ export default function SynopsisLibrary() {
                             <span className="font-medium">Student:</span> {synopsis.studentName}
                           </p>
                           <div className="flex flex-wrap gap-2 pt-1">
-                            <span className="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700">
+                            <span className="border-navy-100 bg-navy-50 text-navy-800 inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium">
                               {synopsis.stream}
                             </span>
                             <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
@@ -397,7 +393,7 @@ export default function SynopsisLibrary() {
                       href={synopsis.filePath}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-sm font-medium whitespace-nowrap text-white transition hover:bg-sky-700"
+                      className="bg-navy-900 hover:bg-navy-800 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap text-white transition"
                     >
                       <svg
                         className="h-4 w-4"

@@ -110,6 +110,9 @@ export const Updates = defineDocumentType(() => ({
     // Online meeting link (Teams, Zoom, Meet); shown as a Join button and put in calendar entries
     eventLink: { type: 'string' },
     eventSpeakers: { type: 'list', of: { type: 'string' } },
+    // Registration form; shown as a Register button (sticky at the bottom on phones) until registerBy
+    registerLink: { type: 'string' },
+    registerBy: { type: 'date' },
     draft: { type: 'boolean' },
     summary: { type: 'string' },
     images: { type: 'json' },
