@@ -1,24 +1,24 @@
 import Link from '@/components/Link'
 import Tag from '@/components/Tag'
+import PageHero from '@/components/PageHero'
 import { slug } from 'github-slugger'
 import tagData from 'app/tag-data.json'
 import { genPageMetadata } from 'app/seo'
 
-export const metadata = genPageMetadata({ title: 'Tags', description: 'Things I blog about' })
+export const metadata = genPageMetadata({
+  title: 'Categories',
+  description: 'Browse SMS Research Forum updates by topic.',
+})
 
 export default async function Page() {
   const tagCounts = tagData as Record<string, number>
   const tagKeys = Object.keys(tagCounts)
   const sortedTags = tagKeys.sort((a, b) => tagCounts[b] - tagCounts[a])
   return (
-    <>
-      <div className="flex flex-col items-start justify-start divide-y divide-gray-200 md:mt-24 md:flex-row md:items-center md:justify-center md:space-x-6 md:divide-y-0 dark:divide-gray-700">
-        <div className="space-x-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl leading-9 font-semibold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:border-r-2 md:px-6 md:text-6xl md:leading-14 dark:text-gray-100">
-            Categories
-          </h1>
-        </div>
-        <div className="flex max-w-lg flex-wrap">
+    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <PageHero title="Categories" description="Browse forum updates by topic." />
+      <div>
+        <div className="mt-6 flex flex-wrap">
           {tagKeys.length === 0 && 'No tags found.'}
           {sortedTags.map((t) => {
             return (
@@ -36,6 +36,6 @@ export default async function Page() {
           })}
         </div>
       </div>
-    </>
+    </div>
   )
 }

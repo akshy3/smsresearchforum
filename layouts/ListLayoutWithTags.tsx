@@ -9,6 +9,7 @@ import type { Updates } from 'contentlayer/generated'
 import Link from '@/components/Link'
 import Tag from '@/components/Tag'
 import EventDate from '@/components/EventDate'
+import PageHero from '@/components/PageHero'
 import siteMetadata from '@/data/siteMetadata'
 import tagData from 'app/tag-data.json'
 
@@ -44,7 +45,7 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
           <Link
             href={currentPage - 1 === 1 ? `/${basePath}/` : `/${basePath}/page/${currentPage - 1}`}
             rel="prev"
-            className="rounded-md px-3 py-1.5 font-medium text-sky-700 hover:bg-sky-50"
+            className="text-navy-800 hover:bg-gold-50 rounded-md px-3 py-1.5 font-medium"
           >
             Previous
           </Link>
@@ -61,7 +62,7 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
           <Link
             href={`/${basePath}/page/${currentPage + 1}`}
             rel="next"
-            className="rounded-md px-3 py-1.5 font-medium text-sky-700 hover:bg-sky-50"
+            className="text-navy-800 hover:bg-gold-50 rounded-md px-3 py-1.5 font-medium"
           >
             Next
           </Link>
@@ -95,17 +96,12 @@ export default function ListLayoutWithTags({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50 p-5 shadow-sm sm:p-8 dark:border-gray-700 dark:from-gray-900 dark:to-gray-900/70">
-        <p className="text-sm font-semibold tracking-[0.14em] text-sky-700 uppercase dark:text-sky-300">
-          Updates Hub
-        </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-          {title}
-        </h1>
-        <p className="mt-3 hidden max-w-3xl text-sm text-slate-600 sm:block sm:text-base dark:text-gray-300">
-          Explore announcements, activities, and academic milestones from the SMS Research Forum.
-        </p>
-
+      <PageHero
+        eyebrow="Updates Hub"
+        title={title}
+        description="Explore announcements, activities, and academic milestones from the SMS Research Forum."
+        hideDescriptionOnMobile
+      >
         <div className="relative mt-4 max-w-xl sm:mt-6">
           <label>
             <span className="sr-only">Search updates</span>
@@ -115,7 +111,7 @@ export default function ListLayoutWithTags({
               value={searchValue}
               onChange={(e) => setSearchValue(e.target.value)}
               placeholder="Search by title, summary, or tag"
-              className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-11 text-sm text-slate-900 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
+              className="focus:border-gold-400 focus:ring-gold-300/40 block w-full rounded-xl border border-white/20 bg-white px-4 py-3 pr-11 text-sm text-slate-900 outline-none focus:ring-2 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
             />
           </label>
           <svg
@@ -133,7 +129,7 @@ export default function ListLayoutWithTags({
             />
           </svg>
         </div>
-      </div>
+      </PageHero>
 
       <div className="mt-4 flex flex-col gap-4 lg:mt-8 lg:flex-row lg:items-start lg:gap-6">
         <aside className="lg:sticky lg:top-20 lg:w-[280px] lg:flex-shrink-0">
@@ -143,7 +139,7 @@ export default function ListLayoutWithTags({
             </h2>
             <div className="flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mt-4 lg:block lg:overflow-visible lg:px-0 lg:pb-0">
               {pathname.startsWith('/updates') ? (
-                <h3 className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-slate-200 bg-sky-50 px-3 py-2 text-sm font-semibold whitespace-nowrap text-sky-700 uppercase lg:min-h-0 lg:rounded-lg lg:border-0 dark:bg-sky-900/30 dark:text-sky-300">
+                <h3 className="bg-navy-900 border-navy-900 dark:bg-gold-400/20 dark:text-gold-200 inline-flex min-h-11 shrink-0 items-center rounded-full border border-slate-200 px-3 py-2 text-sm font-semibold whitespace-nowrap text-white uppercase lg:min-h-0 lg:rounded-lg lg:border-0">
                   All Updates
                 </h3>
               ) : (
@@ -160,7 +156,7 @@ export default function ListLayoutWithTags({
                   return (
                     <li key={t} className="shrink-0">
                       {active ? (
-                        <h3 className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-slate-200 bg-sky-50 px-3 py-2 text-sm font-semibold whitespace-nowrap text-sky-700 uppercase lg:min-h-0 lg:rounded-lg lg:border-0 dark:bg-sky-900/30 dark:text-sky-300">
+                        <h3 className="bg-navy-900 border-navy-900 dark:bg-gold-400/20 dark:text-gold-200 inline-flex min-h-11 shrink-0 items-center rounded-full border border-slate-200 px-3 py-2 text-sm font-semibold whitespace-nowrap text-white uppercase lg:min-h-0 lg:rounded-lg lg:border-0">
                           {`${t} (${tagCounts[t]})`}
                         </h3>
                       ) : (
@@ -192,7 +188,7 @@ export default function ListLayoutWithTags({
               const { path, date, title, summary, tags, eventDate, eventEndDate } = post
               return (
                 <li key={path}>
-                  <article className="relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-sky-300 hover:shadow-md dark:border-gray-700 dark:bg-gray-900">
+                  <article className="border-l-gold-400 hover:border-gold-300 relative rounded-2xl border border-l-4 border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md dark:border-gray-700 dark:bg-gray-900">
                     <div className="flex flex-wrap items-center gap-3">
                       <time
                         dateTime={date}
@@ -218,14 +214,15 @@ export default function ListLayoutWithTags({
                       </Link>
                     </h2>
 
-                    <div className="prose mt-3 max-w-none text-slate-600 dark:text-gray-300">
+                    {/* Summaries are cut to 3 lines on phones so the list is easier to scan */}
+                    <div className="prose mt-3 line-clamp-3 max-w-none text-slate-600 sm:line-clamp-none dark:text-gray-300">
                       {summary}
                     </div>
 
                     <div className="mt-4">
                       <Link
                         href={`/${path}`}
-                        className="text-sm font-semibold text-sky-700 hover:text-sky-800 dark:text-sky-300 dark:hover:text-sky-200"
+                        className="text-navy-800 hover:text-gold-700 dark:text-gold-300 dark:hover:text-gold-200 text-sm font-semibold"
                         aria-label={`Read update: ${title}`}
                       >
                         Read update &rarr;

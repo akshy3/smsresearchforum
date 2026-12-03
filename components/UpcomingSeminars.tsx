@@ -29,7 +29,7 @@ export default function UpcomingSeminars({ limit }: { limit?: number }) {
       {isHome && (
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold tracking-[0.14em] text-sky-700 uppercase dark:text-sky-300">
+            <p className="text-gold-700 dark:text-gold-300 text-sm font-semibold tracking-[0.14em] uppercase">
               School of Management Studies
             </p>
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
@@ -38,7 +38,7 @@ export default function UpcomingSeminars({ limit }: { limit?: number }) {
           </div>
           <Link
             href="/seminars"
-            className="text-sm font-semibold text-sky-700 hover:text-sky-800 dark:text-sky-300"
+            className="text-navy-800 hover:text-gold-700 dark:text-gold-300 text-sm font-semibold"
           >
             All seminars &rarr;
           </Link>
@@ -54,9 +54,44 @@ export default function UpcomingSeminars({ limit }: { limit?: number }) {
         </p>
       )}
       {!isHome && seminars?.length === 0 && (
-        <p className="rounded-2xl border border-dashed border-slate-300 px-5 py-8 text-center text-sm text-slate-600 dark:border-gray-600 dark:text-gray-300">
-          No upcoming seminars have been announced yet.
-        </p>
+        <div className="border-gold-200 from-gold-50 rounded-2xl border bg-gradient-to-b to-white px-5 py-10 text-center shadow-sm dark:border-gray-700 dark:from-gray-900 dark:to-gray-900">
+          <div className="bg-navy-900 text-gold-300 mx-auto flex h-12 w-12 items-center justify-center rounded-full">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-6 w-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M16 3v4M8 3v4M3 11h18" />
+            </svg>
+          </div>
+          <h2 className="text-navy-900 mt-4 text-xl font-semibold dark:text-white">
+            No seminars scheduled right now
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-slate-600 dark:text-gray-300">
+            New pre-synopsis seminars and open defences appear here as soon as they are announced.
+            Meanwhile, catch up on the latest from the forum.
+          </p>
+          <div className="mt-6 grid grid-cols-1 gap-2 sm:inline-flex sm:grid-cols-none sm:gap-3">
+            <Link
+              href="/updates"
+              className="bg-navy-900 hover:bg-navy-800 inline-flex min-h-11 items-center justify-center rounded-lg px-5 text-sm font-semibold text-white transition"
+            >
+              See latest updates
+            </Link>
+            <a
+              href="https://www.instagram.com/smsresearchforum"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-navy-200 text-navy-800 hover:bg-navy-50 inline-flex min-h-11 items-center justify-center rounded-lg border bg-white px-5 text-sm font-semibold transition dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"
+            >
+              Follow on Instagram
+            </a>
+          </div>
+        </div>
       )}
 
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -89,7 +124,7 @@ export default function UpcomingSeminars({ limit }: { limit?: number }) {
                     href={s.meetingLink}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sky-700 hover:text-sky-800 dark:text-sky-300"
+                    className="text-navy-800 hover:text-gold-700 dark:text-gold-300"
                   >
                     Join online
                   </a>
@@ -100,13 +135,13 @@ export default function UpcomingSeminars({ limit }: { limit?: number }) {
                       href={googleCalendarUrl(seminarCalendarEvent(s))}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-sky-700 hover:text-sky-800 dark:text-sky-300"
+                      className="text-navy-800 hover:text-gold-700 dark:text-gold-300"
                     >
                       Google Calendar
                     </a>
                     <a
                       href={`/api/seminars/${s.id}/ics`}
-                      className="text-sky-700 hover:text-sky-800 dark:text-sky-300"
+                      className="text-navy-800 hover:text-gold-700 dark:text-gold-300"
                     >
                       Apple / Outlook
                     </a>

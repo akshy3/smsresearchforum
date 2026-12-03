@@ -1,4 +1,5 @@
 import Link from '@/components/Link'
+import PageHero from '@/components/PageHero'
 import { genPageMetadata } from 'app/seo'
 import { conference2026 } from '@/data/conferenceData'
 import { committeeGuidelines } from '@/data/committeesData'
@@ -47,17 +48,10 @@ const resources = [
 export default function DownloadsPage() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <section className="to-navy-50 rounded-[2rem] border border-slate-200/80 bg-gradient-to-br from-white via-slate-50 p-6 shadow-sm sm:p-8 dark:border-gray-700 dark:from-gray-900 dark:via-gray-900 dark:to-sky-950/20">
-        <p className="text-sm font-semibold tracking-[0.14em] text-sky-700 uppercase dark:text-sky-300">
-          SMS Research Forum
-        </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-          Downloads and Resources
-        </h1>
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-gray-300">
-          A quieter space for reusable materials, research archives, and supporting forum resources.
-        </p>
-      </section>
+      <PageHero
+        title="Downloads and Resources"
+        description="A quieter space for reusable materials, research archives, and supporting forum resources."
+      />
 
       <section className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
         {resources.map((resource) => (

@@ -9,6 +9,7 @@ import ScrollTopAndComment from '@/components/ScrollTopAndComment'
 import Comments from '@/components/Comments'
 import EventDate from '@/components/EventDate'
 import EventActions from '@/components/EventActions'
+import RegisterCta from '@/components/RegisterCta'
 import { formatEventDate } from '@/lib/events'
 
 const postDateTemplate: Intl.DateTimeFormatOptions = {
@@ -39,6 +40,8 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
     eventMode,
     eventLink,
     eventSpeakers,
+    registerLink,
+    registerBy,
     summary,
   } = content
   const basePath = path.split('/')[0]
@@ -151,6 +154,7 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
                 )}
               </dl>
               <div className="mt-5 border-t border-slate-200 pt-5 dark:border-gray-700">
+                {registerLink && <RegisterCta href={registerLink} registerBy={registerBy} />}
                 <EventActions {...actions} />
               </div>
             </section>
