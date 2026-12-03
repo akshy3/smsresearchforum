@@ -188,6 +188,22 @@
     }
   }
 
+  /* Update pages (layouts/PostLayout.tsx): brand-coloured links with a gold underline */
+  .prose.post-body a {
+    color: var(--color-navy-700);
+    text-decoration-color: var(--color-gold-400);
+    text-underline-offset: 4px;
+    &:hover {
+      color: var(--color-gold-700);
+    }
+  }
+  .dark .prose.post-body a {
+    color: var(--color-gold-300);
+    &:hover {
+      color: var(--color-gold-200);
+    }
+  }
+
   .prose-invert {
     & a {
       color: var(--color-primary-500);
